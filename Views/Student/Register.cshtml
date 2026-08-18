@@ -1,0 +1,89 @@
+@model OnlineVotingSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Student Registration";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Student Registration</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Register" method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="RegisterNumber" class="form-label"></label>
+                            <input asp-for="RegisterNumber" class="form-control" placeholder="Enter Register Number" />
+                            <span asp-validation-for="RegisterNumber" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" placeholder="Enter Full Name" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                       <div class="mb-3">
+    <label asp-for="Department" class="form-label">Department</label>
+    <select asp-for="Department" class="form-select">
+        <option value="">-- Select Department --</option>
+        <option>BCA</option>
+        <option>BA Criminology</option>
+        <option>B.Com CS</option>
+        <option>B.Com General</option>
+        <option>B.Sc Biotechnology</option>
+    </select>
+    <span asp-validation-for="Department" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Year" class="form-label">Admission Year</label>
+    <select asp-for="Year" class="form-select">
+        <option value="">-- Select Year --</option>
+        <option value="1">1st Year</option>
+        <option value="2">2nd Year</option>
+        <option value="3">3rd Year</option>
+
+    </select>
+    <span asp-validation-for="Year" class="text-danger"></span>
+</div>
+                       
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" placeholder="Enter Email" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Mobile" class="form-label"></label>
+                            <input asp-for="Mobile" class="form-control" placeholder="Enter Mobile Number" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label"></label>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Enter Password" />
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">
+                            Register
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,139 @@
+@model List<OnlineVotingSystem.Models.Candidate>
+
+@{
+    ViewData["Title"] = "Cast Your Vote";
+}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">
+        🗳️ Cast Your Vote
+    </h2>
+
+    <!-- Vote Success Message -->
+    @if (TempData["VoteSuccess"] != null)
+    {
+        <div class="alert alert-success text-center">
+            <strong>✅ Success!</strong>
+            <br />
+            @TempData["VoteSuccess"]
+        </div>
+    }
+
+    <!-- Already Voted Message -->
+    @if (ViewBag.AlreadyVoted == true)
+    {
+        <div class="alert alert-info text-center mt-4">
+
+            <h4>
+                ✅ Your vote has already been recorded.
+            </h4>
+
+            <p class="mb-0">
+                You cannot vote again in this election.
+            </p>
+
+        </div>
+    }
+
+    <!-- Already Voted Error -->
+    @if (TempData["AlreadyVoted"] != null)
+    {
+        <div class="alert alert-warning text-center">
+            @TempData["AlreadyVoted"]
+        </div>
+    }
+
+    <!-- Error Message -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger text-center">
+            @TempData["Error"]
+        </div>
+    }
+
+
+    @if (ViewBag.AlreadyVoted != true && Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Symbol</th>
+                        <th>Votes</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var candidate in Model)
+                    {
+                        <tr>
+
+                            <td>
+                                @candidate.CandidateName
+                            </td>
+
+                            <td>
+                                @candidate.Department
+                            </td>
+
+                            <td>
+                                @candidate.Position
+                            </td>
+
+                            <td style="font-size: 28px;">
+                                @candidate.Symbol
+                            </td>
+
+                            <td>
+                                @candidate.VoteCount
+                            </td>
+
+                            <td>
+
+                                <form asp-controller="Student"
+                                      asp-action="Vote"
+                                      method="post"
+                                      onsubmit="return confirm('Are you sure you want to vote for @candidate.CandidateName?');">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@candidate.CandidateId" />
+
+                                    <button type="submit"
+                                            class="btn btn-success">
+
+                                        🗳️ Vote
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+    else if (ViewBag.AlreadyVoted != true && (Model == null || !Model.Any()))
+    {
+        <div class="alert alert-warning text-center">
+            No candidates available for voting.
+        </div>
+    }
+
+</div>

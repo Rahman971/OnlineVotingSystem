@@ -1,0 +1,106 @@
+@model List<OnlineVotingSystem.Models.Candidate>
+
+@{
+    ViewData["Title"] = "Election Results";
+}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">
+        🏆 Election Results
+    </h2>
+
+    @if (Model != null && Model.Any())
+    {
+        var maxVotes = Model.Max(c => c.VoteCount);
+        var winner = Model.FirstOrDefault(c => c.VoteCount == maxVotes);
+
+        @if (winner != null && maxVotes > 0)
+        {
+            <div class="alert alert-success text-center mb-4">
+
+                <h3>🏆 Winner</h3>
+
+                <h4>
+                    @winner.CandidateName
+                </h4>
+
+                <p>
+                    @winner.Position |
+                    @winner.Department |
+                    @winner.Symbol
+                </p>
+
+                <strong>
+                    @winner.VoteCount Vote(s)
+                </strong>
+
+            </div>
+        }
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Rank</th>
+                    <th>Candidate Name</th>
+                    <th>Department</th>
+                    <th>Position</th>
+                    <th>Symbol</th>
+                    <th>Vote Count</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @{
+                    int rank = 1;
+                }
+
+                @foreach (var candidate in Model)
+                {
+                    <tr>
+
+                        <td>
+                            @rank
+                        </td>
+
+                        <td>
+                            @candidate.CandidateName
+                        </td>
+
+                        <td>
+                            @candidate.Department
+                        </td>
+
+                        <td>
+                            @candidate.Position
+                        </td>
+
+                        <td style="font-size:25px;">
+                            @candidate.Symbol
+                        </td>
+
+                        <td>
+                            <strong>
+                                @candidate.VoteCount
+                            </strong>
+                        </td>
+
+                    </tr>
+
+                    rank++;
+                }
+
+            </tbody>
+
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center">
+            No candidates available.
+        </div>
+    }
+
+</div>

@@ -1,0 +1,206 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container">
+
+    <!-- Hero Section -->
+
+    <div class="text-center py-5">
+
+        <div style="font-size:70px;">
+            🗳️
+        </div>
+
+        <h1 class="display-4 fw-bold text-primary">
+            Online Voting System
+        </h1>
+
+        <p class="lead text-muted mt-3">
+            Welcome to our secure and simple online election platform.
+        </p>
+
+        <p class="text-muted">
+            Register, login and cast your vote easily.
+        </p>
+
+        <div class="mt-4">
+
+            <a asp-controller="Student"
+               asp-action="Register"
+               class="btn btn-primary btn-lg me-2">
+                📝 Register Now
+            </a>
+
+            <a asp-controller="Student"
+               asp-action="Login"
+               class="btn btn-success btn-lg">
+                👨‍🎓 Student Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Features -->
+
+    <div class="row text-center mt-4">
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100 border-0">
+
+                <div class="card-body p-4">
+
+                    <div style="font-size:50px;">
+                        🔐
+                    </div>
+
+                    <h4 class="mt-3">
+                        Secure Voting
+                    </h4>
+
+                    <p class="text-muted">
+                        Your vote is securely recorded and every
+                        student can vote only once.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100 border-0">
+
+                <div class="card-body p-4">
+
+                    <div style="font-size:50px;">
+                        🗳️
+                    </div>
+
+                    <h4 class="mt-3">
+                        Easy Voting
+                    </h4>
+
+                    <p class="text-muted">
+                        Select your preferred candidate and
+                        cast your vote with just one click.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100 border-0">
+
+                <div class="card-body p-4">
+
+                    <div style="font-size:50px;">
+                        🏆
+                    </div>
+
+                    <h4 class="mt-3">
+                        Election Results
+                    </h4>
+
+                    <p class="text-muted">
+                        View candidate vote counts and
+                        election results easily.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- How It Works -->
+
+    <div class="text-center mt-5">
+
+        <h2 class="fw-bold">
+            How It Works
+        </h2>
+
+        <div class="row mt-4">
+
+            <div class="col-md-3 mb-3">
+                <h4>1️⃣</h4>
+                <h5>Register</h5>
+                <p class="text-muted">
+                    Create your student account.
+                </p>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <h4>2️⃣</h4>
+                <h5>Login</h5>
+                <p class="text-muted">
+                    Login using your credentials.
+                </p>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <h4>3️⃣</h4>
+                <h5>Vote</h5>
+                <p class="text-muted">
+                    Choose your candidate.
+                </p>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <h4>4️⃣</h4>
+                <h5>Results</h5>
+                <p class="text-muted">
+                    View the election results.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Admin Section -->
+
+    <div class="text-center mt-5 mb-5">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body p-4">
+
+                <h3>
+                    🛡️ Election Administration
+                </h3>
+
+                <p class="text-muted">
+                    Administrators can manage candidates,
+                    monitor votes and view election results.
+                </p>
+
+                <a asp-controller="Admin"
+                   asp-action="Login"
+                   class="btn btn-dark">
+                    🔐 Admin Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

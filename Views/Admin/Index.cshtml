@@ -1,0 +1,324 @@
+@model IEnumerable<OnlineVotingSystem.Models.Candidate>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+        <h1 class="fw-bold">🛡️ Online Voting System</h1>
+        <p class="text-muted">Admin Control Panel</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="card shadow mb-4">
+        <div class="card-body text-center">
+
+            <a href="#dashboard"
+               class="btn btn-primary me-2">
+                🏠 Dashboard
+            </a>
+
+            <a href="#candidates"
+               class="btn btn-success me-2">
+                👥 Candidates
+            </a>
+
+            <a href="#voting"
+               class="btn btn-warning me-2">
+                🗳️ Voting
+            </a>
+
+            <a href="#results"
+               class="btn btn-info me-2">
+                🏆 Results
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="Login"
+               class="btn btn-danger">
+                🚪 Logout
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section id="dashboard">
+
+        <h2 class="mb-4">🏠 Dashboard</h2>
+
+        <div class="row text-center mb-5">
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow border-0">
+                    <div class="card-body">
+                        <h5>👨‍🎓 Total Students</h5>
+                        <h2 class="text-primary">
+                            @ViewBag.TotalStudents
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow border-0">
+                    <div class="card-body">
+                        <h5>👥 Total Candidates</h5>
+                        <h2 class="text-success">
+                            @ViewBag.TotalCandidates
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow border-0">
+                    <div class="card-body">
+                        <h5>🗳️ Total Votes</h5>
+                        <h2 class="text-danger">
+                            @ViewBag.TotalVotes
+                        </h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CANDIDATES ================= -->
+
+    <section id="candidates" class="mt-5">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h2>👥 Candidates</h2>
+
+            <a asp-controller="Candidate"
+               asp-action="Create"
+               class="btn btn-success">
+                ➕ Add Candidate
+            </a>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Rank</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Symbol</th>
+                        <th>Votes</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                @{
+                    int rank = 1;
+                }
+
+                @foreach (var candidate in Model)
+                {
+                    <tr>
+
+                        <td>@rank</td>
+
+                        <td>
+                            @candidate.CandidateName
+                        </td>
+
+                        <td>
+                            @candidate.Department
+                        </td>
+
+                        <td>
+                            @candidate.Position
+                        </td>
+
+                        <td style="font-size:25px;">
+                            @candidate.Symbol
+                        </td>
+
+                        <td>
+                            @candidate.VoteCount
+                        </td>
+
+                        <td>
+
+                            <a asp-controller="Candidate"
+                               asp-action="Edit"
+                               asp-route-id="@candidate.CandidateId"
+                               class="btn btn-warning btn-sm">
+                                ✏️ Edit
+                            </a>
+
+                            <a asp-controller="Candidate"
+                               asp-action="Delete"
+                               asp-route-id="@candidate.CandidateId"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure you want to delete this candidate?');">
+                                🗑️ Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    rank++;
+                }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= VOTING ================= -->
+
+    <section id="voting" class="mt-5">
+
+        <h2 class="mb-4">🗳️ Voting Information</h2>
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h5>Election Voting Status</h5>
+
+                <p class="text-muted">
+                    Students can login and cast their vote.
+                    Each student is allowed to vote only once.
+                </p>
+
+                <div class="alert alert-info">
+                    🗳️ Total votes recorded:
+                    <strong>@ViewBag.TotalVotes</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RESULTS ================= -->
+
+    <section id="results" class="mt-5 mb-5">
+
+        <h2 class="mb-4">🏆 Election Results</h2>
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Rank</th>
+                        <th>Candidate</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Symbol</th>
+                        <th>Total Votes</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                @{
+                    int resultRank = 1;
+                }
+
+                @foreach (var candidate in Model)
+                {
+                    <tr>
+
+                        <td>
+                            @resultRank
+                        </td>
+
+                        <td>
+                            @candidate.CandidateName
+                        </td>
+
+                        <td>
+                            @candidate.Department
+                        </td>
+
+                        <td>
+                            @candidate.Position
+                        </td>
+
+                        <td style="font-size:25px;">
+                            @candidate.Symbol
+                        </td>
+
+                        <td>
+                            <strong>
+                                @candidate.VoteCount
+                            </strong>
+                        </td>
+
+                    </tr>
+
+                    resultRank++;
+                }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Winner -->
+
+        @if (ViewBag.Winner != null)
+        {
+            var winner =
+                ViewBag.Winner as OnlineVotingSystem.Models.Candidate;
+
+            <div class="alert alert-success text-center mt-4">
+
+                <h2>🏆 Election Winner</h2>
+
+                <h3>
+                    @winner.CandidateName
+                </h3>
+
+                <p>
+                    @winner.Department |
+                    @winner.Position |
+                    @winner.Symbol
+                </p>
+
+                <h4>
+                    @winner.VoteCount Vote(s)
+                </h4>
+
+            </div>
+        }
+
+    </section>
+
+</div>

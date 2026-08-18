@@ -1,0 +1,91 @@
+@model OnlineVotingSystem.Models.Candidate
+
+@{
+    ViewData["Title"] = "Add Candidate";
+}
+
+<h2 class="mb-4">Add Candidate</h2>
+
+<form asp-action="Create" method="post">
+
+    <!-- Candidate Name -->
+    <div class="mb-3">
+        <label asp-for="CandidateName" class="form-label">Candidate Name</label>
+        <input asp-for="CandidateName" class="form-control" />
+        <span asp-validation-for="CandidateName" class="text-danger"></span>
+    </div>
+
+    <!-- Department -->
+    <div class="mb-3">
+        <label asp-for="Department" class="form-label">Department</label>
+        <select asp-for="Department" class="form-select">
+            <option value="">-- Select Department --</option>
+            <option>BCA</option>
+            <option>BA Criminology</option>
+            <option>B.Com CS</option>
+            <option>B.Com General</option>
+            <option>B.Sc Biotechnology</option>
+        </select>
+        <span asp-validation-for="Department" class="text-danger"></span>
+    </div>
+
+    <!-- Position -->
+    <div class="mb-3">
+        <label asp-for="Position" class="form-label">Position</label>
+        <select asp-for="Position" id="position" class="form-select">
+            <option value="">-- Select Position --</option>
+            <option>Chairman</option>
+            <option>Vice Chairman</option>
+            <option>Secretary</option>
+            <option>Treasurer</option>
+        </select>
+        <span asp-validation-for="Position" class="text-danger"></span>
+    </div>
+
+    <!-- Symbol -->
+    <div class="mb-3">
+        <label asp-for="Symbol" class="form-label">Symbol</label>
+        <select asp-for="Symbol" id="symbol" class="form-select">
+            <option value="">-- Select Symbol --</option>
+        </select>
+        <span asp-validation-for="Symbol" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save Candidate
+    </button>
+
+</form>
+
+@section Scripts
+{
+    <script>
+        document.getElementById("position").addEventListener("change", function () {
+
+            var symbol = document.getElementById("symbol");
+
+            symbol.innerHTML = "";
+
+            if (this.value === "Chairman") {
+                symbol.innerHTML = '<option value="👑 Crown">👑 Crown</option>';
+            }
+            else if (this.value === "Vice Chairman") {
+                symbol.innerHTML = '<option value="⭐ Star">⭐ Star</option>';
+            }
+            else if (this.value === "Secretary") {
+                symbol.innerHTML = '<option value="🖊️ Pen">🖊️ Pen</option>';
+            }
+            else if (this.value === "Treasurer") {
+                symbol.innerHTML = '<option value="💰 Money Bag">💰 Money Bag</option>';
+            }
+            else {
+                symbol.innerHTML = '<option value="">-- Select Symbol --</option>';
+            }
+
+        });
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

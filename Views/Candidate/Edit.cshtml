@@ -1,0 +1,95 @@
+@model OnlineVotingSystem.Models.Candidate
+
+@{
+    ViewData["Title"] = "Edit Candidate";
+}
+
+<h2 class="mb-4">Edit Candidate</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="CandidateId" />
+
+    <!-- Candidate Name -->
+    <div class="mb-3">
+        <label asp-for="CandidateName" class="form-label">
+            Candidate Name
+        </label>
+
+        <input asp-for="CandidateName" class="form-control" />
+
+        <span asp-validation-for="CandidateName"
+              class="text-danger"></span>
+    </div>
+
+    <!-- Department -->
+    <div class="mb-3">
+        <label asp-for="Department" class="form-label">
+            Department
+        </label>
+
+        <select asp-for="Department" class="form-select">
+            <option value="">-- Select Department --</option>
+            <option>BCA</option>
+            <option>BA Criminology</option>
+            <option>B.Com CS</option>
+            <option>B.Com General</option>
+            <option>B.Sc Biotechnology</option>
+        </select>
+
+        <span asp-validation-for="Department"
+              class="text-danger"></span>
+    </div>
+
+    <!-- Position -->
+    <div class="mb-3">
+        <label asp-for="Position" class="form-label">
+            Position
+        </label>
+
+        <select asp-for="Position" id="position" class="form-select">
+            <option value="">-- Select Position --</option>
+            <option>Chairman</option>
+            <option>Vice Chairman</option>
+            <option>Secretary</option>
+            <option>Treasurer</option>
+        </select>
+
+        <span asp-validation-for="Position"
+              class="text-danger"></span>
+    </div>
+
+    <!-- Symbol -->
+    <div class="mb-3">
+        <label asp-for="Symbol" class="form-label">
+            Symbol
+        </label>
+
+        <select asp-for="Symbol" id="symbol" class="form-select">
+            <option value="">-- Select Symbol --</option>
+            <option value="👑 Crown">👑 Crown</option>
+            <option value="⭐ Star">⭐ Star</option>
+            <option value="🖊️ Pen">🖊️ Pen</option>
+            <option value="💰 Money Bag">💰 Money Bag</option>
+        </select>
+
+        <span asp-validation-for="Symbol"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Update Candidate
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
